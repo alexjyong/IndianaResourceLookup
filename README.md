@@ -3,6 +3,17 @@ Website to help folks in Indiana find food pantries and their trustee offices in
 WARNING: Data is fetched pretty broadly. There is no expectation for 100% accuracy at this time. 
 Indiana township trustee information seems to be pretty decentralized, which makes it difficult to confirm if data is good or not.
 
+## Deploy on Vercel (free Hobby tier)
+
+Vercel detects the Flask app in `app.py` automatically; no build settings needed.
+
+1. Import this repo at https://vercel.com/new (or run `npx vercel` in the repo).
+2. Leave all settings at their defaults and deploy.
+
+Python is pinned to 3.12 by `.python-version`. `requirements.txt` carries hashes for
+both the Python 3.11 wheels (Docker) and 3.12 wheels (Vercel); keep both when updating.
+Logs show up under the project's Logs tab.
+
 ## Quick Start with Docker Compose
 
 ### First time setup:

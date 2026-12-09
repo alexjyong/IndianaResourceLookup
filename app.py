@@ -1,26 +1,18 @@
 from flask import Flask, request, jsonify, render_template
 import requests
-import geopandas as gpd
-from shapely.geometry import Point
+from shapely import STRtree
+from shapely.geometry import Point, shape
 import json
 import config
 import time
 import threading
 import logging
-from logging.handlers import RotatingFileHandler
 from cachetools import TTLCache
 
 app = Flask(__name__)
 
-# ---------------------------------------------------------------------------
-# Logging setup
-# ---------------------------------------------------------------------------
-log_handler = RotatingFileHandler('app.log', maxBytes=10_000_000, backupCount=5)
-log_handler.setFormatter(logging.Formatter(
-    '[%(asctime)s] %(levelname)s in %(module)s: %(message)s'
-))
-log_handler.setLevel(logging.INFO)
-app.logger.addHandler(log_handler)
+# Log to stderr (Flask's default handler): serverless filesystems are read-only,
+# and Docker/Vercel both collect stderr.
 app.logger.setLevel(logging.INFO)
 
 
@@ -79,8 +71,13 @@ def get_cached_geocode(query):
 def cache_geocode(query, result):
     geocode_cache[query] = result
 
-township_gdf = gpd.read_file(config.TOWNSHIP_GEO_FILE)
-app.logger.info('Township GeoJSON loaded (%d features)', len(township_gdf))
+with open(config.TOWNSHIP_GEO_FILE, 'r') as f:
+    _township_features = json.load(f)['features']
+township_names = [(f['properties']['cnty_name'], f['properties']['tl_2021_18_cousub_namelsad'])
+                  for f in _township_features]
+township_tree = STRtree([shape(f['geometry']) for f in _township_features])
+del _township_features
+app.logger.info('Township GeoJSON loaded (%d features)', len(township_names))
 
 try:
     with open(config.TRUSTEE_DATA_FILE, 'r') as f:
@@ -99,14 +96,10 @@ except (FileNotFoundError, json.JSONDecodeError) as e:
     raise
 
 def get_township(latitude, longitude):
-    point = Point(longitude, latitude)
-    possible_matches_index = list(township_gdf.sindex.intersection(point.bounds))
-    possible_matches = township_gdf.iloc[possible_matches_index]
-
-    for idx, row in possible_matches.iterrows():
-        if row['geometry'].contains(point):
-            return row['cnty_name'], row['tl_2021_18_cousub_namelsad']
-
+    # 'within' == polygon.contains(point), same as the old geopandas check
+    matches = township_tree.query(Point(longitude, latitude), predicate='within')
+    if len(matches):
+        return township_names[min(matches)]
     return None, None
 
 def find_trustee_by_location(county, township):

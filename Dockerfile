@@ -8,22 +8,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 # Set work directory
 WORKDIR /app
 
-# Install system dependencies for GeoPandas and Shapely
+# curl is for the docker-compose healthcheck; shapely's wheel bundles GEOS
 RUN apt-get update && \
-    apt-get install -y --no-install-recommends \
-    build-essential \
-    libspatialindex-dev \
-    gdal-bin \
-    python3-dev \
-    python3-pip \
-    libgdal-dev \
-    libproj-dev \
-    curl \
+    apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/*
-
-# Set GDAL and PROJ paths for compatibility
-ENV CPLUS_INCLUDE_PATH=/usr/include/gdal
-ENV C_INCLUDE_PATH=/usr/include/gdal
 
 # Install Python dependencies from a pinned, hash-verified requirements file.
 # This prevents supply-chain tampering and ensures reproducible builds.
