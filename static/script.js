@@ -42,6 +42,13 @@ $(document).ready(function() {
         errorMessageDiv.hide();
     }
 
+    // Errors sit right above the map, so show those first when there is one
+    function scrollToMap() {
+        const target = errorMessageDiv.is(':visible') ? errorMessageDiv[0] : document.getElementById('map');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+
     async function loadCountyData() {
         try {
             const response = await fetch('static/utilities/data/counties_bounding_boxes.json');
@@ -65,6 +72,7 @@ $(document).ready(function() {
         clearError();
         if (!navigator.geolocation) {
             showError("Geolocation is not supported by this browser.");
+            scrollToMap();
             return;
         }
 
@@ -116,6 +124,8 @@ $(document).ready(function() {
         } catch (error) {
             console.error('Error:', error);
             showError(error.message || 'Failed to get your location or find resources.');
+        } finally {
+            scrollToMap();
         }
     });
 
@@ -188,6 +198,8 @@ $(document).ready(function() {
         } catch (error) {
             console.error('Error:', error);
             showError(error.message || 'Failed to find trustee for the selected township.');
+        } finally {
+            scrollToMap();
         }
     });
 
@@ -252,6 +264,8 @@ $(document).ready(function() {
         } catch (error) {
             console.error('Error geocoding zip:', error);
             showError(error.message || 'Failed to find location for the provided zip code.');
+        } finally {
+            scrollToMap();
         }
     });
 
@@ -272,6 +286,8 @@ $(document).ready(function() {
         } catch (error) {
             console.error('Error geocoding address:', error);
             showError(error.message || 'Failed to find location for the provided address.');
+        } finally {
+            scrollToMap();
         }
     });
 
