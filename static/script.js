@@ -240,8 +240,9 @@ $(document).ready(function() {
             resultsDiv.append(createCard(trustee, 'Trustee'));
 
         } else if (data.county) {
-            showError(`No immediate trustee found for your address in ${data.county}. Showing other results in that area.`);
+            // change() clears any error, so show the message after it
             countySelect.val(data.county).change();
+            showError(`No immediate trustee found for your address in ${data.county}. Showing other results in that area.`);
         } else {
             showError('Address or zip not found or invalid');
         }
@@ -291,6 +292,23 @@ $(document).ready(function() {
         }
     });
 
+    async function loadCountyResources(county, filter) {
+        try {
+            const response = await fetch(`/county-resources?county=${encodeURIComponent(county)}&filter=${filter}`);
+            if (!response.ok) {
+                const err = await response.json();
+                throw new Error(err.error || 'Failed to load county resources');
+            }
+            const data = await response.json();
+            displayResults(data, filter);
+            updateMap(data, county, filter);
+        } catch (error) {
+            console.error('Error loading county resources:', error);
+            showError(error.message || 'Failed to load resources for this county.');
+            scrollToMap();
+        }
+    }
+
     initializeMap();
 });
 
@@ -319,22 +337,6 @@ const foodPantryIcon = new L.Icon({
     popupAnchor: [1, -34],
     shadowSize: [41, 41]
 });
-
-async function loadCountyResources(county, filter) {
-    try {
-        const response = await fetch(`/county-resources?county=${encodeURIComponent(county)}&filter=${filter}`);
-        if (!response.ok) {
-            const err = await response.json();
-            throw new Error(err.error || 'Failed to load county resources');
-        }
-        const data = await response.json();
-        displayResults(data, filter);
-        updateMap(data, county, filter);
-    } catch (error) {
-        console.error('Error loading county resources:', error);
-        showError(error.message || 'Failed to load resources for this county.');
-    }
-}
 
 function updateMap(data, county, filter) {
     markers.forEach(marker => map.removeLayer(marker));
