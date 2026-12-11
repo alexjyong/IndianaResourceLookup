@@ -3,6 +3,7 @@ import requests
 from shapely import STRtree
 from shapely.geometry import Point, shape
 import json
+import re
 import config
 import time
 import threading
@@ -102,11 +103,19 @@ def get_township(latitude, longitude):
         return township_names[min(matches)]
     return None, None
 
+def normalize(name):
+    # "St. Mary's" == "St Marys", "HawCreek" == "Haw Creek"
+    return re.sub('[^a-z0-9]', '', name.lower())
+
 def find_trustee_by_location(county, township):
-    for trustee in trustee_data_cache:
-        if trustee['County'].lower() == county.lower() and trustee['Name'].lower().startswith(township.lower()):
-            return trustee
-    return None
+    county, township = normalize(county), normalize(township)
+    if not township:
+        return None
+    matches = [t for t in trustee_data_cache
+               if normalize(t['County']) == county and normalize(t['Name']).startswith(township)]
+    exact = {township, township.removesuffix('township') + 'townshiptrustee'}
+    # Exact names first, so "Franklin" doesn't find "Franklin Union Needham"
+    return min(matches, key=lambda t: normalize(t['Name']) not in exact, default=None)
 
 def find_food_pantries_by_county(county):
     return [pantry for pantry in food_pantry_data_cache if pantry['County'].lower() == county.lower()]
@@ -231,9 +240,8 @@ def get_townships():
     townships = set()
     for trustee in trustee_data_cache:
         if trustee['County'].lower() == county.lower():
-            name = trustee['Name']
-            township_name = name.replace(' Township Trustee', '').replace(' Trustee', '')
-            townships.add(township_name)
+            # Only trim the end: the choice is sent back to look up this name
+            townships.add(trustee['Name'].removesuffix(' Township Trustee'))
 
     return jsonify({"townships": sorted(list(townships))})
 

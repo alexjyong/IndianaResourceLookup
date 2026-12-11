@@ -6,7 +6,8 @@ Configuration settings for Indiana Resource Lookup application
 DATA_DIR = 'static/utilities/data'
 TRUSTEE_DATA_FILE = f'{DATA_DIR}/indiana_township_trustees.json'
 FOOD_PANTRY_FILE = f'{DATA_DIR}/indiana_food_pantries.json'
-TOWNSHIP_GEO_FILE = f'{DATA_DIR}/indiana_townships.geojson'
+# 17 MB and only read by the server, so keep it out of the public static folder
+TOWNSHIP_GEO_FILE = 'utilities/data/indiana_townships.geojson'
 COUNTY_BBOX_FILE = f'{DATA_DIR}/counties_bounding_boxes.json'
 
 # External API settings

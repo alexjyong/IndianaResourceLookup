@@ -765,12 +765,12 @@
     },
     {
         "County": "Boone",
-        "Name": "Perry Township Trustee",
-        "Address": "",
-        "Phone": "",
-        "Website": "",
-        "Latitude": "",
-        "Longitude": "",
+        "Name": "Perry Township Trustee (Town of Zionsville Public Assistance)",
+        "Address": "1100 W Oak St, Zionsville, IN 46077",
+        "Phone": "317-873-5410",
+        "Website": "https://www.zionsville-in.gov/479/Public-Assistance",
+        "Latitude": 39.950228367151,
+        "Longitude": -86.274347084437,
         "Hours": []
     },
     {
@@ -785,12 +785,12 @@
     },
     {
         "County": "Boone",
-        "Name": "Union Township Trustee",
-        "Address": "",
-        "Phone": "",
-        "Website": "",
-        "Latitude": "",
-        "Longitude": "",
+        "Name": "Union Township Trustee (Town of Zionsville Public Assistance)",
+        "Address": "1100 W Oak St, Zionsville, IN 46077",
+        "Phone": "317-873-5410",
+        "Website": "https://www.zionsville-in.gov/479/Public-Assistance",
+        "Latitude": 39.950228367151,
+        "Longitude": -86.274347084437,
         "Hours": []
     },
     {
@@ -811,6 +811,16 @@
         "Website": "https://boonecounty.in.gov/offices/clerk/township-trustee/",
         "Latitude": "",
         "Longitude": ""
+    },
+    {
+        "County": "Boone",
+        "Name": "Eagle Township Trustee (Town of Zionsville Public Assistance)",
+        "Address": "1100 W Oak St, Zionsville, IN 46077",
+        "Phone": "317-873-5410",
+        "Website": "https://www.zionsville-in.gov/479/Public-Assistance",
+        "Latitude": 39.950228367151,
+        "Longitude": -86.274347084437,
+        "Hours": []
     },
     {
         "County": "Brown",
@@ -6444,7 +6454,7 @@
     },
     {
         "County": "Marshall",
-        "Name": "Argos-Green Township Trustee",
+        "Name": "Green Township Trustee (Argos)",
         "Address": "15118 Olive Trail, Plymouth, IN 46563",
         "Phone": "574-935-5545",
         "Email": "mrsfish1982@embarqmail.com",
@@ -6499,7 +6509,7 @@
     },
     {
         "County": "Marshall",
-        "Name": "Argos-Walnut Township Trustee",
+        "Name": "Walnut Township Trustee (Argos)",
         "Address": "194 S Michigan St, Argos, IN 46501, United States",
         "Phone": "574-892-5500",
         "Email": "walnut.township.trustee@gmail.com",
@@ -6532,7 +6542,7 @@
     },
     {
         "County": "Marshall",
-        "Name": "Bremen German Township Trustee",
+        "Name": "German Township Trustee (Bremen)",
         "Address": "121 W Plymouth St Bremen, IN 46506",
         "Phone": "574-546-4823",
         "Email": "kim.ben.baker@gmail.com",
@@ -11224,6 +11234,56 @@
         "Website": "https://www.in.gov/counties/white/departments/township-trustees/",
         "Latitude": "",
         "Longitude": "",
+        "Hours": []
+    },
+    {
+        "County": "White",
+        "Name": "Big Creek Township Trustee",
+        "Address": "PO Box 64, Chalmers, IN 47929",
+        "Phone": "219-984-5934",
+        "Website": "https://www.in.gov/counties/white/departments/township-trustees/",
+        "Latitude": "",
+        "Longitude": "",
+        "Hours": []
+    },
+    {
+        "County": "White",
+        "Name": "Cass Township Trustee",
+        "Address": "9626 E 1000 N, Monticello, IN 47960",
+        "Phone": "574-242-0450",
+        "Website": "https://www.in.gov/counties/white/departments/township-trustees/",
+        "Latitude": 40.898023091615,
+        "Longitude": -86.68457238474,
+        "Hours": []
+    },
+    {
+        "County": "White",
+        "Name": "Honey Creek Township Trustee",
+        "Address": "PO Box 93, Reynolds, IN 47980",
+        "Phone": "219-424-0487",
+        "Website": "https://www.in.gov/counties/white/departments/township-trustees/",
+        "Latitude": "",
+        "Longitude": "",
+        "Hours": []
+    },
+    {
+        "County": "White",
+        "Name": "Jackson Township Trustee",
+        "Address": "PO Box 174, Burnettsville, IN 47926",
+        "Phone": "574-870-3517",
+        "Website": "https://www.in.gov/counties/white/departments/township-trustees/",
+        "Latitude": "",
+        "Longitude": "",
+        "Hours": []
+    },
+    {
+        "County": "White",
+        "Name": "Liberty Township Trustee",
+        "Address": "6072 E State Rd 16, Monticello, IN 47960",
+        "Phone": "574-278-7267",
+        "Website": "https://www.in.gov/townships/liberty91/",
+        "Latitude": 40.883704726638,
+        "Longitude": -86.754787115634,
         "Hours": []
     },
     {
