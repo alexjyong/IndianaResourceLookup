@@ -80,6 +80,9 @@ township_tree = STRtree([shape(f['geometry']) for f in _township_features])
 del _township_features
 app.logger.info('Township GeoJSON loaded (%d features)', len(township_names))
 
+with open(config.ZIP_POINTS_FILE, 'r') as f:
+    zip_points = json.load(f)
+
 try:
     with open(config.TRUSTEE_DATA_FILE, 'r') as f:
         trustee_data_cache = json.load(f)
@@ -150,6 +153,16 @@ def geocode():
 
     if not address and not zip_code:
         return jsonify({"error": "Address or zip code is required"}), 400
+
+    if zip_code and not address:
+        zip_code = zip_code.strip()
+        if not zip_code.startswith(('46', '47')):  # every Indiana ZIP starts 46 or 47
+            return jsonify({"error": "Zip code not found in Indiana"}), 404
+        if zip_code in zip_points:
+            county, township = get_township(*zip_points[zip_code])
+            if county and township:
+                return get_trustee_info(county, township)
+        # not in the list (e.g. PO-box-only ZIPs): fall back to OpenStreetMap below
 
     cache_key = f"zip:{zip_code}" if zip_code else f"addr:{address}"
     cached_result = get_cached_geocode(cache_key)
