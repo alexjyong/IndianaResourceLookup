@@ -155,7 +155,7 @@ def geocode():
         return jsonify({"error": "Address or zip code is required"}), 400
 
     if zip_code and not address:
-        zip_code = zip_code.strip()
+        zip_code = zip_code.strip().split('-')[0]  # accept ZIP+4
         if not zip_code.startswith(('46', '47')):  # every Indiana ZIP starts 46 or 47
             return jsonify({"error": "Zip code not found in Indiana"}), 404
         if zip_code in zip_points:

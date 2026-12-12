@@ -7546,24 +7546,6 @@
     },
     {
         "County": "Putnam",
-        "Name": "Putnam Valley Community Food Pantry",
-        "Address": "337 Peekskill Hollow Rd, Putnam Valley, NY 10579, United States",
-        "Phone": "(845) 526-3788",
-        "Website": "N/A",
-        "Latitude": 41.3570164,
-        "Longitude": -73.8362739,
-        "Hours": [
-            "Monday: Closed",
-            "Tuesday: Closed",
-            "Wednesday: Closed",
-            "Thursday: Closed",
-            "Friday: Closed",
-            "Saturday: 10:00 - 11:00 AM",
-            "Sunday: Closed"
-        ]
-    },
-    {
-        "County": "Putnam",
         "Name": "Blessing Box - Greencastle Christian Church",
         "Address": "Greencastle, IN 46135, United States",
         "Phone": "N/A",
@@ -9941,8 +9923,8 @@
         "Name": "Southport Heights Christian Church Food Pantry",
         "Address": "7154 McFarland Rd, Southport, IN 46227",
         "Phone": "317-783-7714",
-        "Website": "https://southportheights.church/foodpantry",
-        "Latitude": 39.661843078742685, 
+        "Website": "https://www.southportheights.church/",
+        "Latitude": 39.661843078742685,
         "Longitude": -86.11488473512038,
         "Hours": [
             "Saturday: 2:00 PM - 4:00 PM (2nd and 4th Saturdays)"

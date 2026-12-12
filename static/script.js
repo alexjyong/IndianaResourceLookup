@@ -385,11 +385,11 @@ function createResourceDetails(data, type) {
 
     return `
         <strong>Address:</strong> ${data.Address || 'Not available'}<br>
-        <strong>Phone:</strong> ${data.Phone ? `<a href="tel:${data.Phone}">${data.Phone}</a>` : 'Not available'}<br>
+        <strong>Phone:</strong> ${data.Phone && data.Phone !== "N/A" ? `<a href="tel:${(data.Phone.match(/\(?\d{3}\)?[\s.-]*\d{3}[\s.-]*\d{4}/) || [data.Phone])[0]}">${data.Phone}</a>` : 'Not available'}<br>
         <strong>Website:</strong> ${data.Website && data.Website !== "N/A" ? `<a href="${data.Website}" target="_blank" rel="noopener noreferrer">${data.Website}</a>` : 'Not available'}<br>
         <strong>Hours:</strong>
         <ul>${data.Hours && data.Hours.length > 0 ? data.Hours.map(hour => `<li>${hour}</li>`).join('') : '<li>Not available</li>'}</ul>
-        ${directionsLink}<a href="#" class="report-link" data-name="${data.Name}">Report Issues</a>
+        ${directionsLink}<a href="#" class="report-link" data-name="${data.Name.replace(/"/g, '&quot;')}">Report Issues</a>
     `;
 }
 

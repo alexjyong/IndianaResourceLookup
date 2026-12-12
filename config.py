@@ -8,7 +8,7 @@ TRUSTEE_DATA_FILE = f'{DATA_DIR}/indiana_township_trustees.json'
 FOOD_PANTRY_FILE = f'{DATA_DIR}/indiana_food_pantries.json'
 # 17 MB and only read by the server, so keep it out of the public static folder
 TOWNSHIP_GEO_FILE = 'utilities/data/indiana_townships.geojson'
-# ZIP -> [lat, lon] from the Census 2024 ZCTA Gazetteer (46xxx-47xxx), so ZIP search skips OpenStreetMap
+# ZIP -> [lat, lon] of its post-office town, from GeoNames (CC BY 4.0, credited in the footer), so ZIP search skips OpenStreetMap
 ZIP_POINTS_FILE = 'utilities/data/indiana_zip_points.json'
 COUNTY_BBOX_FILE = f'{DATA_DIR}/counties_bounding_boxes.json'
 

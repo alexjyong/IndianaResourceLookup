@@ -24,6 +24,8 @@ assert not config.TOWNSHIP_GEO_FILE.startswith('static/')
 # Saved ZIPs answer without OpenStreetMap; out-of-state ZIPs are rejected right away
 assert client.get('/geocode', query_string={'zip': '46204'}).get_json()['county'] == 'Marion'
 assert client.get('/geocode', query_string={'zip': '10001'}).status_code == 404
+assert client.get('/geocode', query_string={'zip': '46204-1234'}).get_json()['county'] == 'Marion'
+assert client.get('/geocode', query_string={'zip': '47932'}).get_json()['county'] == 'Fountain'  # Covington, a border-town ZIP
 missing = [z for z, p in app.zip_points.items() if not app.get_township(*p)[0]]
 assert not missing, missing
 print('ok')
