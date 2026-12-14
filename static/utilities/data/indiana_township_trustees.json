@@ -439,7 +439,7 @@
     },
     {
         "County": "Bartholomew",
-        "Name": "Columbus Township Trustee - Ben Jackson, Trustee",
+        "Name": "Columbus Township Trustee",
         "Address": "1333 Washington St, Columbus, IN 47201, United States",
         "Phone": "(812) 372-8249",
         "Website": "https://www.facebook.com/people/Columbus-Township-Trustee/100064493360741/",
@@ -1175,24 +1175,6 @@
             "Thursday: 9:00 AM - 4:30 PM",
             "Friday: 9:00 AM - 4:30 PM",
             "Saturday: 9:30 AM - 12:00 PM",
-            "Sunday: Closed"
-        ]
-    },
-    {
-        "County": "Clark",
-        "Name": "Jeffersonville Trustee's Office",
-        "Address": "632 E Court Ave, Jeffersonville, IN 47130, United States",
-        "Phone": "(812) 285-6240",
-        "Website": "https://www.clarkcounty.in.gov/government/township-trustees",
-        "Latitude": 38.2778014,
-        "Longitude": -85.7346645,
-        "Hours": [
-            "Monday: 8:30 AM - 4:00 PM",
-            "Tuesday: 8:30 AM - 4:00 PM",
-            "Wednesday: 8:30 AM - 4:00 PM",
-            "Thursday: 8:30 AM - 4:00 PM",
-            "Friday: 8:30 AM - 4:00 PM",
-            "Saturday: Closed",
             "Sunday: Closed"
         ]
     },
@@ -2121,24 +2103,6 @@
     {
         "County": "Decatur",
         "Name": "Washington Township Trustee",
-        "Address": "1502 N Lincoln St # 4, Greensburg, IN 47240, United States",
-        "Phone": "(812) 663-5501",
-        "Website": "https://washingtontownship16.in.gov/",
-        "Latitude": 39.3515024,
-        "Longitude": -85.4789377,
-        "Hours": [
-            "Monday: 9:00 AM - 12:00 PM",
-            "Tuesday: 9:00 AM - 12:00 PM",
-            "Wednesday: 9:00 AM - 12:00 PM",
-            "Thursday: 9:00 AM - 12:00 PM",
-            "Friday: 9:00 AM - 12:00 PM",
-            "Saturday: Closed",
-            "Sunday: Closed"
-        ]
-    },
-    {
-        "County": "Decatur",
-        "Name": "Washington Township Trustee, Decatur County, Indiana",
         "Address": "1030 N Lincoln St #1400, Greensburg, IN 47240, United States",
         "Phone": "(812) 663-5501",
         "Website": "https://washingtontownship16.in.gov/",
@@ -2788,24 +2752,6 @@
     },
     {
         "County": "Fountain",
-        "Name": "Fountain County Treasurer",
-        "Address": "Fountain County Courthouse, 301 4th St, Covington, IN 47932, United States",
-        "Phone": "(765) 793-3691",
-        "Website": "N/A",
-        "Latitude": 40.1370991,
-        "Longitude": -87.3969426,
-        "Hours": [
-            "Monday: 8:00 AM - 4:00 PM",
-            "Tuesday: 8:00 AM - 4:00 PM",
-            "Wednesday: 8:00 AM - 4:00 PM",
-            "Thursday: 8:00 AM - 4:00 PM",
-            "Friday: 8:00 AM - 4:00 PM",
-            "Saturday: Closed",
-            "Sunday: Closed"
-        ]
-    },
-    {
-        "County": "Fountain",
         "Name": "Fulton Township Trustee",
         "Address": "2860 S Barker Rd, Veedersburg, IN 47987",
         "Phone": "765-397-8295",
@@ -3159,24 +3105,6 @@
         "Address": "2633 S Old, US Hwy 41, Princeton, IN 47670, United States",
         "Phone": "(812) 385-5333",
         "Website": "",
-        "Latitude": 38.3173599,
-        "Longitude": -87.5676141,
-        "Hours": [
-            "Monday: 8:00 AM - 2:00 PM",
-            "Tuesday: 8:00 AM - 2:00 PM",
-            "Wednesday: 8:00 AM - 2:00 PM",
-            "Thursday: 8:00 AM - 2:00 PM",
-            "Friday: Closed",
-            "Saturday: Closed",
-            "Sunday: Closed"
-        ]
-    },
-    {
-        "County": "Gibson",
-        "Name": "Trustee of Patoka Township",
-        "Address": "2633 S Old, US Hwy 41, Princeton, IN 47670, United States",
-        "Phone": "(812) 385-5333",
-        "Website": "N/A",
         "Latitude": 38.3173599,
         "Longitude": -87.5676141,
         "Hours": [
@@ -4786,15 +4714,6 @@
     },
     {
         "County": "Jay",
-        "Name": "Township of Wayne",
-        "Address": "113 W Main St, Portland, IN 47371, United States",
-        "Phone": "(260) 726-4607",
-        "Website": "N/A",
-        "Latitude": 40.4331815,
-        "Longitude": -84.978448
-    },
-    {
-        "County": "Jay",
         "Name": "Wabash Township Trustee",
         "Address": "6142 E 400 N, Portland, IN 47371",
         "Phone": "260-251-9848",
@@ -4964,24 +4883,6 @@
     },
     {
         "County": "Jennings",
-        "Name": "Jennings Co-Ordinating Council",
-        "Address": "203 Hoosier St, North Vernon, IN 47265, United States",
-        "Phone": "(812) 346-5183",
-        "Website": "N/A",
-        "Latitude": 39.0078079,
-        "Longitude": -85.6278075
-    },
-    {
-        "County": "Jennings",
-        "Name": "Lovett Trustee",
-        "Address": "180 W County Rd 500 S, North Vernon, IN 47265, United States",
-        "Phone": "(812) 873-6522",
-        "Website": "N/A",
-        "Latitude": 38.911931,
-        "Longitude": -85.6150686
-    },
-    {
-        "County": "Jennings",
         "Name": "Lovett Township Trustee",
         "Address": "180 W County Rd 500 S, North Vernon, IN 47265, United States",
         "Phone": "(812) 873-6522",
@@ -5061,24 +4962,6 @@
     },
     {
         "County": "Johnson",
-        "Name": "Franklin Union Needham Township Trustee",
-        "Address": "20 Circle Dr, Franklin, IN 46131, United States",
-        "Phone": "(317) 736-7511",
-        "Website": "https://www.in.gov/townships/fun/",
-        "Latitude": 39.492633,
-        "Longitude": -86.061371,
-        "Hours": [
-            "Monday: 8:00 AM - 5:00 PM",
-            "Tuesday: 8:00 AM - 5:00 PM",
-            "Wednesday: 8:00 AM - 5:00 PM",
-            "Thursday: 8:00 AM - 5:00 PM",
-            "Friday: Closed",
-            "Saturday: Closed",
-            "Sunday: Closed"
-        ]
-    },
-    {
-        "County": "Johnson",
         "Name": "Franklin Township Trustee",
         "Address": "20 Circle Dr, Franklin, IN 46131, United States",
         "Phone": "(317) 736-7511",
@@ -5132,15 +5015,6 @@
         "Website": "N/A",
         "Latitude": 39.5509963,
         "Longitude": -86.0788638
-    },
-    {
-        "County": "Johnson",
-        "Name": "Trustee Office",
-        "Address": "Franklin, IN 46131, United States",
-        "Phone": "N/A",
-        "Website": "N/A",
-        "Latitude": 39.492534,
-        "Longitude": -86.061362
     },
     {
         "County": "Johnson",
@@ -5413,33 +5287,6 @@
     },
     {
         "County": "Kosciusko",
-        "Name": "Tippecanoe Township Trustee’s Office",
-        "Address": "301 N Main St Ste 124, North Webster, IN 46555, United States",
-        "Phone": "(574) 834-1600 ext. 228",
-        "Website": "N/A",
-        "Latitude": 41.3280293,
-        "Longitude": -85.6972937,
-        "Hours": [
-            "Monday: 8:30 AM - 2:30 PM",
-            "Tuesday: 8:30 AM - 4:00 PM",
-            "Wednesday: Closed",
-            "Thursday: 8:30 AM - 2:30 PM",
-            "Friday: 8:30 AM - 4:00 PM",
-            "Saturday: Closed",
-            "Sunday: Closed"
-        ]
-    },
-    {
-        "County": "Kosciusko",
-        "Name": "Township Trustee",
-        "Address": "9736 W 300 N, Etna Green, IN 46524, United States",
-        "Phone": "(574) 858-2353",
-        "Website": "N/A",
-        "Latitude": 41.2747306,
-        "Longitude": -86.0321349
-    },
-    {
-        "County": "Kosciusko",
         "Name": "Turkey Creek Township Trustee",
         "Address": "310 N Huntington St, Syracuse, IN 46567, United States",
         "Phone": "(574) 457-4175",
@@ -5544,24 +5391,6 @@
     },
     {
         "County": "LaGrange",
-        "Name": "LaGrange Town Hall",
-        "Address": "1201 N 00Ew, LaGrange, IN 46761, United States",
-        "Phone": "(260) 463-3241",
-        "Website": "N/A",
-        "Latitude": 41.6565209,
-        "Longitude": -85.4259216,
-        "Hours": [
-            "Monday: 8:00 AM - 4:30 PM",
-            "Tuesday: 8:00 AM - 4:30 PM",
-            "Wednesday: 8:00 AM - 12:00 PM",
-            "Thursday: 8:00 AM - 4:30 PM",
-            "Friday: 8:00 AM - 4:30 PM",
-            "Saturday: Closed",
-            "Sunday: Closed"
-        ]
-    },
-    {
-        "County": "LaGrange",
         "Name": "Lima Township Trustee",
         "Address": "Lima Township, IN, USA",
         "Phone": "",
@@ -5621,7 +5450,7 @@
     },
     {
         "County": "LaPorte",
-        "Name": "Center Township Trustee, Lisa Pierzakowski",
+        "Name": "Center Township Trustee",
         "Address": "1108 W State Rd 2, La Porte, IN 46350, United States",
         "Phone": "(219) 362-2736",
         "Website": "https://laporteco.in.gov/explore-our-county/township-trustee",
@@ -5836,10 +5665,10 @@
     },
     {
         "County": "Lake",
-        "Name": "Calumet Township Trustee's Office",
+        "Name": "Calumet Township Trustee",
         "Address": "610 Connecticut St, Gary, IN 46402, United States",
         "Phone": "(219) 880-4000",
-        "Website": "N/A",
+        "Website": "https://lakecountyin.gov/departments/calumet-township-trustee",
         "Latitude": 41.5998347,
         "Longitude": -87.3347948,
         "Hours": [
@@ -5851,15 +5680,6 @@
             "Saturday: Closed",
             "Sunday: Closed"
         ]
-    },
-    {
-        "County": "Lake",
-        "Name": "Calumet Township-Trustee",
-        "Address": "31 E 5th Ave, Gary, IN 46402, United States",
-        "Phone": "(219) 886-5243",
-        "Website": "N/A",
-        "Latitude": 41.6021759,
-        "Longitude": -87.3369432
     },
     {
         "County": "Lake",
@@ -5954,7 +5774,7 @@
     },
     {
         "County": "Lake",
-        "Name": "North Township Trustee's Office",
+        "Name": "North Township Trustee (East Chicago office)",
         "Address": "2100 Broadway St, East Chicago, IN 46312, United States",
         "Phone": "(219) 398-2435",
         "Website": "https://northtownshiptrustee.com/",
@@ -6260,15 +6080,6 @@
     },
     {
         "County": "Madison",
-        "Name": "Township Trustee Office",
-        "Address": "109 S Main St, Summitville, IN 46070, United States",
-        "Phone": "(765) 536-2042",
-        "Website": "N/A",
-        "Latitude": 40.3373928,
-        "Longitude": -85.64500120000001
-    },
-    {
-        "County": "Madison",
         "Name": "Union Township Trustee",
         "Address": "808 Hampton Lane, Chesterfield, IN 46017",
         "Phone": "765-387-0793",
@@ -6280,8 +6091,8 @@
     {
         "County": "Madison",
         "Name": "Van Buren Township Trustee",
-        "Address": "",
-        "Phone": "",
+        "Address": "PO Box 397, Summitville, IN 46070 (mailing address)",
+        "Phone": "765-536-2042",
         "Website": "",
         "Latitude": "",
         "Longitude": "",
@@ -7145,24 +6956,6 @@
     },
     {
         "County": "Morgan",
-        "Name": "Township Trustee",
-        "Address": "159 W Morgan St #1, Martinsville, IN 46151, United States",
-        "Phone": "(765) 342-6368",
-        "Website": "N/A",
-        "Latitude": 39.4277248,
-        "Longitude": -86.4306101,
-        "Hours": [
-            "Monday: 9:00 AM - 2:00 PM",
-            "Tuesday: Closed",
-            "Wednesday: 9:00 AM - 2:00 PM",
-            "Thursday: Closed",
-            "Friday: 9:00 AM - 1:00 PM",
-            "Saturday: Closed",
-            "Sunday: Closed"
-        ]
-    },
-    {
-        "County": "Morgan",
         "Name": "Washington Township Trustee",
         "Address": "159 W Morgan St #1, Martinsville, IN 46151, United States",
         "Phone": "(765) 342-6368",
@@ -7531,15 +7324,6 @@
         "Latitude": "",
         "Longitude": "",
         "Hours": []
-    },
-    {
-        "County": "Orange",
-        "Name": "Orange County Trustee",
-        "Address": "9 W Main St, Paoli, IN 47454, United States",
-        "Phone": "(812) 723-3153",
-        "Website": "N/A",
-        "Latitude": 38.5559824,
-        "Longitude": -86.4692046
     },
     {
         "County": "Orange",
@@ -8296,15 +8080,6 @@
         "Hours": []
     },
     {
-        "County": "Posey",
-        "Name": "Township Trustee",
-        "Address": "157 E Fletchall St, Poseyville, IN 47633, United States",
-        "Phone": "(812) 874-3330",
-        "Website": "N/A",
-        "Latitude": 38.1708264,
-        "Longitude": -87.7777618
-    },
-    {
         "County": "Pulaski",
         "Name": "Beaver Township Trustee",
         "Address": "5801 W 550 S, Winamac, IN 46996",
@@ -8677,15 +8452,6 @@
         "Latitude": 39.246970859244,
         "Longitude": -85.07724164376,
         "Hours": []
-    },
-    {
-        "County": "Ripley",
-        "Name": "Brown Trustee",
-        "Address": "Cross Plains, IN 47017, United States",
-        "Phone": "(812) 667-2143",
-        "Website": "N/A",
-        "Latitude": 38.9413607,
-        "Longitude": -85.1997667
     },
     {
         "County": "Ripley",
@@ -9206,30 +8972,12 @@
     {
         "County": "Spencer",
         "Name": "Ohio Township Trustee",
-        "Address": "",
+        "Address": "963 N County Rd 275 W, Rockport, IN 47635, United States",
         "Phone": "812-649-2735",
         "Website": "",
-        "Latitude": "",
-        "Longitude": "",
-        "Hours": []
-    },
-    {
-        "County": "Spencer",
-        "Name": "Spencer County Ohio Township trustees office",
-        "Address": "963 N County Rd 275 W, Rockport, IN 47635, United States",
-        "Phone": "(812) 649-2735",
-        "Website": "N/A",
         "Latitude": 37.9006943,
         "Longitude": -87.1037547,
-        "Hours": [
-            "Monday: 8:00 AM - 4:00 PM",
-            "Tuesday: 8:00 AM - 4:00 PM",
-            "Wednesday: 8:00 AM - 4:00 PM",
-            "Thursday: 8:00 AM - 4:00 PM",
-            "Friday: 8:00 AM - 4:00 PM",
-            "Saturday: Closed",
-            "Sunday: Closed"
-        ]
+        "Hours": []
     },
     {
         "County": "St. Joseph",
@@ -9248,15 +8996,6 @@
         "Website": "N/A",
         "Latitude": 41.7456213,
         "Longitude": -86.2240813
-    },
-    {
-        "County": "St. Joseph",
-        "Name": "Clay Township Trustee & Poor Relief - General Assistance",
-        "Address": "18355 Auten Rd, South Bend, IN 46637, United States",
-        "Phone": "(574) 272-0955",
-        "Website": "N/A",
-        "Latitude": 41.7455495,
-        "Longitude": -86.22407799999999
     },
     {
         "County": "St. Joseph",
@@ -9343,7 +9082,7 @@
     },
     {
         "County": "St. Joseph",
-        "Name": "PENN Township Trustees Office",
+        "Name": "Penn Township Trustee",
         "Address": "210 E Russ St, Mishawaka, IN 46545, United States",
         "Phone": "(574) 256-6213",
         "Website": "N/A",
@@ -9352,39 +9091,12 @@
     },
     {
         "County": "St. Joseph",
-        "Name": "Penn Township Trustee",
-        "Address": "219 Lincolnway W, Mishawaka, IN 46544, United States",
-        "Phone": "(574) 256-6213",
-        "Website": "N/A",
-        "Latitude": 41.6606868,
-        "Longitude": -86.18289829999999
-    },
-    {
-        "County": "St. Joseph",
-        "Name": "Portage Township Poor Relief",
+        "Name": "Portage Township Trustee",
         "Address": "133 N William St, South Bend, IN 46601, United States",
         "Phone": "(574) 233-2126",
         "Website": "https://portagetownship71.in.gov/",
         "Latitude": 41.6773139,
         "Longitude": -86.25626489999999
-    },
-    {
-        "County": "St. Joseph",
-        "Name": "Portage Township Trustee",
-        "Address": "340 Columbia St, South Bend, IN 46601, United States",
-        "Phone": "(574) 233-2127",
-        "Website": "https://portagetownship71.in.gov/",
-        "Latitude": 41.6732356,
-        "Longitude": -86.24511749999999,
-        "Hours": [
-            "Monday: 8:00 AM - 4:30 PM",
-            "Tuesday: 8:00 AM - 4:30 PM",
-            "Wednesday: 8:00 AM - 4:30 PM",
-            "Thursday: 8:00 AM - 4:30 PM",
-            "Friday: 8:00 AM - 12:00 PM",
-            "Saturday: Closed",
-            "Sunday: Closed"
-        ]
     },
     {
         "County": "St. Joseph",
@@ -9605,15 +9317,6 @@
         "Website": "https://www.co.steuben.in.us/departments/assessor/township_trustees.php",
         "Latitude": 41.631493674204,
         "Longitude": -84.948532023452
-    },
-    {
-        "County": "Steuben",
-        "Name": "Steuben County",
-        "Address": "Steuben County, IN, USA",
-        "Phone": "N/A",
-        "Website": "N/A",
-        "Latitude": 41.6115471,
-        "Longitude": -84.981754
     },
     {
         "County": "Steuben",
@@ -9944,7 +9647,7 @@
     },
     {
         "County": "Tipton",
-        "Name": "Cicero Township Trustee, Amber McLearran",
+        "Name": "Cicero Township Trustee",
         "Address": "750 Development Dr, Tipton, IN 46072, United States",
         "Phone": "(765) 675-4506",
         "Website": "N/A",
@@ -11125,24 +10828,6 @@
         "Latitude": "",
         "Longitude": "",
         "Hours": []
-    },
-    {
-        "County": "Wells",
-        "Name": "Wells County Trustee",
-        "Address": "223 W Washington St, Bluffton, IN 46714, United States",
-        "Phone": "(260) 824-6402",
-        "Website": "https://wellscounty.org/township-trustees/",
-        "Latitude": 40.7389455,
-        "Longitude": -85.17354209999999,
-        "Hours": [
-            "Monday: 8:00 AM - 2:00 PM",
-            "Tuesday: Closed",
-            "Wednesday: 8:00 AM - 12:00 PM",
-            "Thursday: 8:00 AM - 12:00 PM",
-            "Friday: Closed",
-            "Saturday: Closed",
-            "Sunday: Closed"
-        ]
     },
     {
         "County": "White",

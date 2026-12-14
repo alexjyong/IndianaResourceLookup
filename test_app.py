@@ -11,6 +11,7 @@ for county in sorted({t['County'] for t in app.trustee_data_cache}):
         found = app.normalize(reply.get('trustee', {}).get('Name', ''))
         wanted = {app.normalize(choice), app.normalize(choice + ' Township Trustee')}
         assert found in wanted, (county, choice, reply)
+        assert reply['area'], (county, choice)  # every choice outlines its township
 
 # Every township on the map has a trustee (skipping Lake Michigan and Camp Atterbury)
 for county, township in app.township_names:

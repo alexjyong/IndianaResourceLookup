@@ -110,9 +110,11 @@ def get_township(latitude, longitude):
 
 def township_area(county, township):
     # Outline of the township as GeoJSON, so the map shows the area even when the trustee has no address
-    name = normalize(township).removesuffix('township')
+    # Matches "Eagle", "Eagle township" and labels like "Eagle Township Trustee (Town of Zionsville ...)"
+    name = normalize(township)
     for i, (c, t) in enumerate(township_names):
-        if c == county and normalize(t).removesuffix('township') == name:
+        key = normalize(t)  # e.g. "eagletownship"
+        if c == county and (name.startswith(key) or name + 'township' == key):
             return mapping(township_tree.geometries[i].simplify(0.0005))
     return None
 
