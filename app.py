@@ -1,7 +1,7 @@
 from flask import Flask, request, jsonify, render_template
 import requests
 from shapely import STRtree
-from shapely.geometry import Point, shape
+from shapely.geometry import Point, shape, mapping
 import json
 import re
 import config
@@ -82,6 +82,8 @@ app.logger.info('Township GeoJSON loaded (%d features)', len(township_names))
 
 with open(config.ZIP_POINTS_FILE, 'r') as f:
     zip_points = json.load(f)
+with open(config.ZIP_OTHER_TOWNSHIPS_FILE, 'r') as f:
+    zip_other_townships = json.load(f)
 
 try:
     with open(config.TRUSTEE_DATA_FILE, 'r') as f:
@@ -105,6 +107,14 @@ def get_township(latitude, longitude):
     if len(matches):
         return township_names[min(matches)]
     return None, None
+
+def township_area(county, township):
+    # Outline of the township as GeoJSON, so the map shows the area even when the trustee has no address
+    name = normalize(township).removesuffix('township')
+    for i, (c, t) in enumerate(township_names):
+        if c == county and normalize(t).removesuffix('township') == name:
+            return mapping(township_tree.geometries[i].simplify(0.0005))
+    return None
 
 def normalize(name):
     # "St. Mary's" == "St Marys", "HawCreek" == "Haw Creek"
@@ -146,6 +156,18 @@ def validate_coordinates(latitude, longitude):
 def index():
     return render_template('index.html')
 
+def census_geocode(address):
+    # None on no match or any failure, so OpenStreetMap still gets a try (place names, outages)
+    try:
+        response = requests.get(config.CENSUS_GEOCODER_URL, timeout=config.CENSUS_GEOCODER_TIMEOUT,
+                                params={'address': address, 'benchmark': 'Public_AR_Current', 'format': 'json'})
+        response.raise_for_status()
+        matches = response.json()['result']['addressMatches']
+        return (matches[0]['coordinates']['y'], matches[0]['coordinates']['x']) if matches else None
+    except (requests.exceptions.RequestException, ValueError, KeyError, IndexError, TypeError) as e:
+        app.logger.warning('Census geocoder failed for %s: %s', address, e)
+        return None
+
 @app.route('/geocode', methods=['GET'])
 def geocode():
     address = request.args.get('address')
@@ -161,13 +183,23 @@ def geocode():
         if zip_code in zip_points:
             county, township = get_township(*zip_points[zip_code])
             if county and township:
-                return get_trustee_info(county, township)
+                return get_trustee_info(county, township, zip_other_townships.get(zip_code, []))
         # not in the list (e.g. PO-box-only ZIPs): fall back to OpenStreetMap below
 
     cache_key = f"zip:{zip_code}" if zip_code else f"addr:{address}"
     cached_result = get_cached_geocode(cache_key)
     if cached_result:
         return cached_result
+
+    if address and not zip_code:
+        point = census_geocode(address)
+        if point:
+            county, township = get_township(*point)
+            if not (county and township):
+                return jsonify({"error": "Location is outside Indiana or township data unavailable"}), 404
+            result = get_trustee_info(county, township)
+            cache_geocode(cache_key, result)
+            return result
 
     params = {
         "format": "json",
@@ -231,13 +263,15 @@ def geocode():
         app.logger.exception('Unexpected error in geocode for %s', cache_key)
         return jsonify({"error": "An unexpected error occurred"}), 500
 
-def get_trustee_info(county, township):
+def get_trustee_info(county, township, other_townships=()):
     trustee = find_trustee_by_location(county, township)
     if trustee:
         return jsonify({
             "county": county,
             "township": township,
-            "trustee": trustee
+            "trustee": trustee,
+            "area": township_area(county, township),
+            "other_townships": other_townships
         })
     return jsonify({
         "county": county,
@@ -268,7 +302,7 @@ def trustee_lookup():
 
     trustee = find_trustee_by_location(county, township)
     if trustee:
-        return jsonify({"trustee": trustee})
+        return jsonify({"trustee": trustee, "area": township_area(county, township)})
 
     return jsonify({"error": "No trustee found for that county/township"}), 404
 
@@ -317,6 +351,7 @@ def reverse_geocode():
 
         return jsonify({
             "trustee": trustee_info,
+            "area": township_area(county, township),
             "food_pantries": food_pantries
         })
 

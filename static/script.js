@@ -90,6 +90,8 @@ $(document).ready(function() {
             }
 
             const data = await response.json();
+            markers.forEach(marker => map.removeLayer(marker));
+            markers = [];
             resultsDiv.empty();
 
             if (data.trustee) {
@@ -102,6 +104,7 @@ $(document).ready(function() {
                     map.setView([trustee.Latitude, trustee.Longitude], 12);
                     marker.openPopup();
                 }
+                showArea(data.area, !(trustee.Latitude && trustee.Longitude));
 
                 resultsDiv.append(createCard(trustee, 'Trustee'));
             }
@@ -165,10 +168,15 @@ $(document).ready(function() {
         townshipLookupBtn.prop('disabled', !hasSelection);
     });
 
-    townshipLookupBtn.click(async function() {
-        const county = countySelect.val();
-        const township = townshipSelect.val();
+    townshipLookupBtn.click(() => lookupTownship(countySelect.val(), townshipSelect.val()));
 
+    // "This ZIP also covers..." links
+    resultsDiv.on('click', '.other-township', function(event) {
+        event.preventDefault();
+        lookupTownship($(this).data('county'), $(this).data('township'));
+    });
+
+    async function lookupTownship(county, township) {
         if (!county || !township) return;
 
         clearError();
@@ -193,6 +201,7 @@ $(document).ready(function() {
                     map.setView([trustee.Latitude, trustee.Longitude], 12);
                     marker.openPopup();
                 }
+                showArea(data.area, !(trustee.Latitude && trustee.Longitude));
                 resultsDiv.append(createCard(trustee, 'Trustee'));
             }
         } catch (error) {
@@ -201,7 +210,7 @@ $(document).ready(function() {
         } finally {
             scrollToMap();
         }
-    });
+    }
 
     filterSelect.change(function() {
         const selectedCounty = countySelect.val();
@@ -233,11 +242,17 @@ $(document).ready(function() {
                 map.setView([trustee.Latitude, trustee.Longitude], 12);
                 marker.openPopup();
             } else {
-                showError("No office information for your trustee has been found. However, other data may be available below.");
+                showError("This trustee's office isn't on the map. The outlined area is your township; please call before visiting.");
             }
+            showArea(data.area, !(trustee.Latitude && trustee.Longitude));
 
             resultsDiv.empty();
             resultsDiv.append(createCard(trustee, 'Trustee'));
+            if (data.other_townships && data.other_townships.length) {
+                const links = data.other_townships.map(([county, township]) =>
+                    `<a href="#" class="other-township" data-county="${county}" data-township="${township}">${township.replace(/ township$/, ' Township')} (${county} County)</a>`).join(', ');
+                resultsDiv.append(`<p class="mt-3">This ZIP code also covers parts of: ${links}. If you live there, pick it to see that trustee, or search your street address.</p>`);
+            }
 
         } else if (data.county) {
             // change() clears any error, so show the message after it
@@ -373,6 +388,14 @@ function updateMap(data, county, filter) {
         const group = new L.featureGroup(markers);
         map.fitBounds(group.getBounds());
     }
+}
+
+function showArea(area, fit) {
+    // Township outline: the only map clue when a trustee has no address
+    if (!area) return;
+    const layer = L.geoJSON(area, { style: { color: '#0d6efd', weight: 2, fillOpacity: 0.08 }, interactive: false }).addTo(map);
+    markers.push(layer);
+    if (fit) map.fitBounds(layer.getBounds());
 }
 
 function createResourceDetails(data, type) {
