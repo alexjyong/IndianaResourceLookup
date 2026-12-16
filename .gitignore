@@ -1,1 +1,5 @@
 .env
+.vercel
+__pycache__/
+utilities/data/dlgf_township_trustees.json
+utilities/data/trustee_conflicts.csv

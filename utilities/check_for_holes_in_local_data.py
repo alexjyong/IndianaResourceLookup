@@ -8,7 +8,7 @@ def load_json(file_path):
     with open(file_path, 'r') as file:
         return json.load(file)
 
-geojson_data = load_json('../static/utilities/data/indiana_townships.geojson')
+geojson_data = load_json('data/indiana_townships.geojson')
 trustee_data = load_json('../static/utilities/data/indiana_township_trustees.json')
 
 # Cross-referencing and logging missing data

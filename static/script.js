@@ -42,6 +42,13 @@ $(document).ready(function() {
         errorMessageDiv.hide();
     }
 
+    // Errors sit right above the map, so show those first when there is one
+    function scrollToMap() {
+        const target = errorMessageDiv.is(':visible') ? errorMessageDiv[0] : document.getElementById('map');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+
     async function loadCountyData() {
         try {
             const response = await fetch('static/utilities/data/counties_bounding_boxes.json');
@@ -65,6 +72,7 @@ $(document).ready(function() {
         clearError();
         if (!navigator.geolocation) {
             showError("Geolocation is not supported by this browser.");
+            scrollToMap();
             return;
         }
 
@@ -82,6 +90,8 @@ $(document).ready(function() {
             }
 
             const data = await response.json();
+            markers.forEach(marker => map.removeLayer(marker));
+            markers = [];
             resultsDiv.empty();
 
             if (data.trustee) {
@@ -94,6 +104,7 @@ $(document).ready(function() {
                     map.setView([trustee.Latitude, trustee.Longitude], 12);
                     marker.openPopup();
                 }
+                showArea(data.area, !(trustee.Latitude && trustee.Longitude));
 
                 resultsDiv.append(createCard(trustee, 'Trustee'));
             }
@@ -116,6 +127,8 @@ $(document).ready(function() {
         } catch (error) {
             console.error('Error:', error);
             showError(error.message || 'Failed to get your location or find resources.');
+        } finally {
+            scrollToMap();
         }
     });
 
@@ -155,10 +168,15 @@ $(document).ready(function() {
         townshipLookupBtn.prop('disabled', !hasSelection);
     });
 
-    townshipLookupBtn.click(async function() {
-        const county = countySelect.val();
-        const township = townshipSelect.val();
+    townshipLookupBtn.click(() => lookupTownship(countySelect.val(), townshipSelect.val()));
 
+    // "This ZIP also covers..." links
+    resultsDiv.on('click', '.other-township', function(event) {
+        event.preventDefault();
+        lookupTownship($(this).data('county'), $(this).data('township'));
+    });
+
+    async function lookupTownship(county, township) {
         if (!county || !township) return;
 
         clearError();
@@ -183,13 +201,16 @@ $(document).ready(function() {
                     map.setView([trustee.Latitude, trustee.Longitude], 12);
                     marker.openPopup();
                 }
+                showArea(data.area, !(trustee.Latitude && trustee.Longitude));
                 resultsDiv.append(createCard(trustee, 'Trustee'));
             }
         } catch (error) {
             console.error('Error:', error);
             showError(error.message || 'Failed to find trustee for the selected township.');
+        } finally {
+            scrollToMap();
         }
-    });
+    }
 
     filterSelect.change(function() {
         const selectedCounty = countySelect.val();
@@ -221,15 +242,22 @@ $(document).ready(function() {
                 map.setView([trustee.Latitude, trustee.Longitude], 12);
                 marker.openPopup();
             } else {
-                showError("No office information for your trustee has been found. However, other data may be available below.");
+                showError("This trustee's office isn't on the map. The outlined area is your township; please call before visiting.");
             }
+            showArea(data.area, !(trustee.Latitude && trustee.Longitude));
 
             resultsDiv.empty();
             resultsDiv.append(createCard(trustee, 'Trustee'));
+            if (data.other_townships && data.other_townships.length) {
+                const links = data.other_townships.map(([county, township]) =>
+                    `<a href="#" class="other-township" data-county="${county}" data-township="${township}">${township.replace(/ township$/, ' Township')} (${county} County)</a>`).join(', ');
+                resultsDiv.append(`<p class="mt-3">This ZIP code also covers parts of: ${links}. If you live there, pick it to see that trustee, or search your street address.</p>`);
+            }
 
         } else if (data.county) {
-            showError(`No immediate trustee found for your address in ${data.county}. Showing other results in that area.`);
+            // change() clears any error, so show the message after it
             countySelect.val(data.county).change();
+            showError(`No immediate trustee found for your address in ${data.county}. Showing other results in that area.`);
         } else {
             showError('Address or zip not found or invalid');
         }
@@ -252,6 +280,8 @@ $(document).ready(function() {
         } catch (error) {
             console.error('Error geocoding zip:', error);
             showError(error.message || 'Failed to find location for the provided zip code.');
+        } finally {
+            scrollToMap();
         }
     });
 
@@ -272,8 +302,27 @@ $(document).ready(function() {
         } catch (error) {
             console.error('Error geocoding address:', error);
             showError(error.message || 'Failed to find location for the provided address.');
+        } finally {
+            scrollToMap();
         }
     });
+
+    async function loadCountyResources(county, filter) {
+        try {
+            const response = await fetch(`/county-resources?county=${encodeURIComponent(county)}&filter=${filter}`);
+            if (!response.ok) {
+                const err = await response.json();
+                throw new Error(err.error || 'Failed to load county resources');
+            }
+            const data = await response.json();
+            displayResults(data, filter);
+            updateMap(data, county, filter);
+        } catch (error) {
+            console.error('Error loading county resources:', error);
+            showError(error.message || 'Failed to load resources for this county.');
+            scrollToMap();
+        }
+    }
 
     initializeMap();
 });
@@ -303,22 +352,6 @@ const foodPantryIcon = new L.Icon({
     popupAnchor: [1, -34],
     shadowSize: [41, 41]
 });
-
-async function loadCountyResources(county, filter) {
-    try {
-        const response = await fetch(`/county-resources?county=${encodeURIComponent(county)}&filter=${filter}`);
-        if (!response.ok) {
-            const err = await response.json();
-            throw new Error(err.error || 'Failed to load county resources');
-        }
-        const data = await response.json();
-        displayResults(data, filter);
-        updateMap(data, county, filter);
-    } catch (error) {
-        console.error('Error loading county resources:', error);
-        showError(error.message || 'Failed to load resources for this county.');
-    }
-}
 
 function updateMap(data, county, filter) {
     markers.forEach(marker => map.removeLayer(marker));
@@ -357,6 +390,14 @@ function updateMap(data, county, filter) {
     }
 }
 
+function showArea(area, fit) {
+    // Township outline: the only map clue when a trustee has no address
+    if (!area) return;
+    const layer = L.geoJSON(area, { style: { color: '#0d6efd', weight: 2, fillOpacity: 0.08 }, interactive: false }).addTo(map);
+    markers.push(layer);
+    if (fit) map.fitBounds(layer.getBounds());
+}
+
 function createResourceDetails(data, type) {
     let directionsLink = '';
     if (data.Address && data.Address.trim() !== '') {
@@ -367,11 +408,11 @@ function createResourceDetails(data, type) {
 
     return `
         <strong>Address:</strong> ${data.Address || 'Not available'}<br>
-        <strong>Phone:</strong> ${data.Phone ? `<a href="tel:${data.Phone}">${data.Phone}</a>` : 'Not available'}<br>
+        <strong>Phone:</strong> ${data.Phone && data.Phone !== "N/A" ? `<a href="tel:${(data.Phone.match(/\(?\d{3}\)?[\s.-]*\d{3}[\s.-]*\d{4}/) || [data.Phone])[0]}">${data.Phone}</a>` : 'Not available'}<br>
         <strong>Website:</strong> ${data.Website && data.Website !== "N/A" ? `<a href="${data.Website}" target="_blank" rel="noopener noreferrer">${data.Website}</a>` : 'Not available'}<br>
         <strong>Hours:</strong>
         <ul>${data.Hours && data.Hours.length > 0 ? data.Hours.map(hour => `<li>${hour}</li>`).join('') : '<li>Not available</li>'}</ul>
-        ${directionsLink}<a href="#" class="report-link" data-name="${data.Name}">Report Issues</a>
+        ${directionsLink}<a href="#" class="report-link" data-name="${data.Name.replace(/"/g, '&quot;')}">Report Issues</a>
     `;
 }
 

@@ -56,7 +56,7 @@ def main():
     gmaps = googlemaps.Client(key=google_api_key)
 
     trustee_file = '../static/utilities/data/indiana_township_trustees.json'
-    geojson_file = '../static/utilities/data/indiana_townships.geojson'
+    geojson_file = 'data/indiana_townships.geojson'
     trustee_data = load_json(trustee_file)
     geojson_data = load_json(geojson_file)
 
